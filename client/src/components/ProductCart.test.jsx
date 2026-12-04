@@ -22,9 +22,9 @@ describe('Карточка товара', () => {
   });
   test('отмечает только избранный товар', () => {
     const { rerender } = render(<ProductCard product={product} featured />);
-    expect(screen.getByText('мега товары')).toBeInTheDocument();
+    expect(screen.getByText('Выбор рынка')).toBeInTheDocument();
     rerender(<ProductCard product={product} />);
-    expect(screen.queryByText('мега товары')).not.toBeInTheDocument();
+    expect(screen.queryByText('Выбор рынка')).not.toBeInTheDocument();
   });
 });
 

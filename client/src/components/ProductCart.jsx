@@ -1,3 +1,4 @@
+import { productPhoto } from '../productPhoto';
 import { useState } from 'react';
 
 import AddToCartButton from './AddToCartButton';
@@ -16,8 +17,8 @@ function ProductCard({ product, onAdd, onDelete, onStockSaved, featured = false 
   }
   return (
     <article data-testid="product-card" className={featured ? "card card--featured" : "card"}>
-      {featured && <span className="badge">мега товары</span>}
-      <img src={product.image} alt={product.name} />
+      {featured && <span className="badge">Выбор рынка</span>}
+      {productPhoto(product) && <img src={productPhoto(product)} alt={product.name} />}
       <div className="card-body">
         <h3><a href={`/products/${product.id}`}>{product.name}</a></h3>
         <p className="card-price">{product.price} тенге</p>

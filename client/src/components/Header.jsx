@@ -1,8 +1,8 @@
-import LoginForm from "./LoginForm.jsx";
+
 
 import { useCart } from '../context/cart';
 
-function Header({ user, onLogin, handleLogout }) {
+function Header({ user, handleLogout }) {
   const { count } = useCart();
   return (
     <header className="site-header">
@@ -17,7 +17,7 @@ function Header({ user, onLogin, handleLogout }) {
         </ul>
       </nav>
       <div className="auth-bar">
-        {user ? <><span>Вы вошли как <b>{user.name}</b> ({user.role})</span><button type="button" onClick={handleLogout}>Выйти</button></> : <LoginForm onLogin={onLogin} initialMode={window.location.pathname === '/register' ? 'register' : 'login'} />}
+        {user ? <><span>Вы вошли как <b>{user.name}</b> ({user.role})</span><button type="button" onClick={handleLogout}>Выйти</button></> : <a href="/login">Войти</a>}
       </div>
       <a className="cart-badge" href="/cart">Корзина ({count})</a>
     </header>

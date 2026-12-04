@@ -1,3 +1,4 @@
+import LoginForm from './components/LoginForm';
 import { useEffect, useState } from "react";
 import ProductCard from "./components/ProductCart";
 import Header from "./components/Header";
@@ -156,8 +157,8 @@ function App() {
         <h3>Доставка</h3>
         <ul>
           <li>Астана — на следующий день</li>
-          <li>Не Астана - Долговато</li>
-          <li>Бесплатно от много тг</li>
+          <li>Другие города — по согласованию</li>
+          <li>Укажите адрес при оформлении</li>
         </ul>
       </aside>
       <ContactForm selectedProductId={selectedProduct?.id} />
@@ -173,7 +174,10 @@ function App() {
 
   return <>
     <Header user={user} onLogin={handleLogin} handleLogout={handleLogout} />
+    {!user && ['/login', '/register'].includes(path) && <section className="account-section"><LoginForm onLogin={handleLogin} initialMode={path === '/register' ? 'register' : 'login'} /></section>}
+    {path === '/' && <section className="market-hero"><div><h1>Фермерский<br/><em>рынок</em></h1><a href="#catalog">Смотреть каталог ↓</a></div></section>}
     <main className={shoppingPage ? "page checkout-layout" : "page"}>{content}</main>
+    {!user && !['/login', '/register'].includes(path) && <section className="account-section"><LoginForm onLogin={handleLogin} initialMode="login" /></section>}
     <Footer />
   </>;
 }

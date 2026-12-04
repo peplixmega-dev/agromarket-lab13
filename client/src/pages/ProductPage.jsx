@@ -1,3 +1,4 @@
+import { productPhoto } from '../productPhoto';
 import { useEffect, useState } from 'react';
 import AddToCartButton from '../components/AddToCartButton';
 import { apiFetch } from '../api';
@@ -17,7 +18,7 @@ export default function ProductPage({ id, onAdd }) {
     <a href="/">← В каталог</a>
     {error ? <p role="alert">{error}</p> : !product ? <p role="status">Загрузка товара...</p> : <>
       <h1>{product.name}</h1>
-      {product.image && <img src={product.image} alt={product.name} />}
+      {productPhoto(product) && <img src={productPhoto(product)} alt={product.name} />}
       <p>{product.price} тенге / {product.unit}</p>
       <p>Категория: {product.category}</p>
       {product.stock != null && <p>Остаток: {product.stock} {product.unit}</p>}
