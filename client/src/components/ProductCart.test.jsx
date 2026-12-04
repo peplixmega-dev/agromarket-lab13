@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react';
+import { renderWithProviders as render } from '../test/utils';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import ProductCard from './ProductCart';
 import { products } from '../test/helpers';
@@ -21,9 +22,9 @@ describe('Карточка товара', () => {
   });
   test('отмечает только избранный товар', () => {
     const { rerender } = render(<ProductCard product={product} featured />);
-    expect(screen.getByText('мега товары')).toBeInTheDocument();
+    expect(screen.getByText('Выбор рынка')).toBeInTheDocument();
     rerender(<ProductCard product={product} />);
-    expect(screen.queryByText('мега товары')).not.toBeInTheDocument();
+    expect(screen.queryByText('Выбор рынка')).not.toBeInTheDocument();
   });
 });
 

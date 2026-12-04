@@ -254,3 +254,50 @@ img {
 .product-detail { background: #fff; border-radius: 10px; padding: 20px; }
 .product-detail img { max-height: 320px; width: 100%; object-fit: contain; }
 .product-detail button { margin-right: 16px; padding: 10px 16px; }
+
+.checkout-layout { display: block; max-width: 980px; }
+.order-page { padding: clamp(16px, 3vw, 32px); background: #fff; border-radius: 10px; }
+.order-page h1 { margin-top: 0; }
+.order-page h2 { font-size: 1.15rem; }
+.order-page article, .incoming-list li { padding-block: 16px; border-top: 1px solid #dfe6dc; overflow-wrap: anywhere; }
+.incoming-list { list-style: none; padding: 0; }
+.cart-table { overflow-x: auto; }
+.cart-table table { width: 100%; border-collapse: collapse; }
+.cart-table th, .cart-table td { text-align: left; padding: 10px; border-bottom: 1px solid #dfe6dc; }
+.quantity { display: inline-flex; align-items: center; gap: 8px; }
+.order-page button { border: 0; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+.checkout-form, .stock-form { display: grid; gap: 8px; max-width: 420px; }
+.checkout-form input, .stock-form input { font: inherit; padding: 8px; max-width: 100%; }
+.checkout-form button { background: #2d7326; color: white; }
+.site-header .cart-badge { color: #24592a; text-decoration: none; }
+.nav-links { flex-wrap: wrap; }
+button:disabled, .card button:disabled { opacity: .6; cursor: default; }
+
+/* Рынок Верити */
+:root { --pine:#1c4939; --ink:#23372d; --cream:#f8f6ee; --line:#d9ddcf; }
+body { background:var(--cream); color:var(--ink); font-family:system-ui,sans-serif; }
+.site-header { min-height:70px; background:#fffdf7; color:var(--ink); border-bottom:1px solid var(--line); padding:12px max(5vw,16px); justify-content:flex-start; }
+.site-header a,.auth-bar,.auth-bar a { color:var(--pine); text-decoration:none; }
+.logo { font: bold 32px Georgia,serif; letter-spacing:-1.5px; margin-right:3vw; }
+.auth-bar { margin-left:auto; }
+.site-header .cart-badge { background:var(--pine);color:white; }
+.market-hero { max-width:1200px;margin:24px auto 0; border-radius:18px;overflow:hidden;background:linear-gradient(90deg,#173c30 2%,#173c30ef 29%,transparent 77%),url('/market/harvest.jpg') center 50% / cover; color:#fff9e6; }
+.market-hero div {padding:clamp(30px,4vw,62px);}
+.market-hero h1 {margin:0 0 18px;font:clamp(46px,5vw,78px)/.96 Georgia,serif;letter-spacing:-.045em;}
+.market-hero em {color:#dbe9a3;}
+.market-hero a {color:white;text-underline-offset:5px;}
+.page {max-width:1248px;min-width:0;}
+.catalog-toolbar h2,.sidebar h3,.order-page h1,.product-detail h1,.contact h2 {font: normal clamp(28px,3vw,44px)/1.1 Georgia,serif;color:var(--pine);margin:12px 0;}
+.sidebar h3 {font-size:28px;}.sidebar {background:#e7eddb;top:88px;}.sidebar ul {padding-left:18px;line-height:1.7;}
+.card {padding:0;overflow:hidden;position:relative;border:1px solid var(--line);border-radius:15px;background:#fffdf8;gap:0;}
+.card--featured {grid-column:auto;}.card img {aspect-ratio:1.75;width:100%;height:auto;object-fit:cover;border-radius:0;}
+.badge {position:absolute;top:12px;left:12px;background:#fff9dc;color:var(--pine);}
+.card-body {padding:18px;}.card h3 {font: bold 24px Georgia,serif;}.card h3 a {text-decoration:none;}.card h3 a:hover {text-decoration:underline;}
+.card button,.contact-form button,.checkout-form button,.admin-panel button,.product-detail button {background:var(--pine);color:white;border:0;border-radius:8px;padding:11px 16px;font-weight:650;}
+.card button:hover,.contact-form button:hover {background:#34674e;}.card-body button {order:2;}.card-body p {font-size:14px;}.card-body .card-price {font-size:18px;}
+.account-section {max-width:600px;margin:28px auto;padding:24px;background:white;border:1px solid var(--line);border-radius:16px;}
+.login-form {display:grid;grid-template-columns:1fr;}.login-form input {width:100%;}.login-form .error,[role=alert] {color:#963c24;}.status-message {color:var(--pine);}
+.order-page,.contact,.product-detail {border:1px solid var(--line);border-radius:16px;}.cart-table th {background:#edf1e5;}.site-footer {background:var(--pine);}
+:focus-visible {outline:3px solid #b87920;outline-offset:3px;}section[id],address[id]{scroll-margin-top:100px;}
+@media(max-width:1250px){.market-hero {margin-inline:16px;}}
+@media(max-width:767px){.site-header {flex-direction:row;gap:12px;}.site-header nav {order:3;width:100%;}.logo {margin:0;}.auth-bar span {font-size:13px;}.account-section {margin-inline:16px;}.product-grid{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));}.market-hero {margin-top:14px;}}
